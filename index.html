@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IJkingstoetsen Video Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>IJkingstoetsen Video Browser</h1>
+      <p class="subtitle">Zoek door alle video's op trefwoord of kies een label om de bijhorende oefeningen te bekijken.</p>
+      <p id="status" class="status" role="status">Laden van alle video's...</p>
+    </header>
+
+    <section class="panel" id="search-panel" hidden>
+      <h2>1. Zoek op trefwoord (labels en details)</h2>
+      <p class="hint">
+        Dit is een eenvoudige zoekfunctie die alleen zoekt in de woorden die in de labels en details voorkomen.
+      </p>
+      <div class="search-row">
+        <input
+          type="search"
+          id="word-search"
+          class="search-input"
+          placeholder="Typ om een trefwoord te zoeken..."
+          autocomplete="off"
+          aria-label="Zoek op trefwoord"
+        />
+        <button type="button" id="clear-search" class="clear-btn" hidden>Wissen</button>
+      </div>
+      <div id="word-suggestions" class="word-list" role="list" aria-label="Gevonden trefwoorden"></div>
+    </section>
+
+    <section class="panel" id="labels-panel" hidden>
+      <h2>2. Of kies een label</h2>
+      <div id="label-radios" class="label-list" role="radiogroup" aria-label="Labels"></div>
+    </section>
+
+    <section class="panel" id="results-panel" hidden>
+      <div class="results-header">
+        <h2 id="results-title">Resultaten</h2>
+        <span id="results-count" class="badge"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jaar</th>
+              <th>Maand</th>
+              <th>Titel</th>
+              <th>Vraag</th>
+              <th>Details</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="Links">
+      <a href="https://www.deningenieur.be/" target="_blank" rel="noopener">Den Ingenieur</a>
+      <a href="https://www.deningenieur.be/cursussen" target="_blank" rel="noopener">Cursussen</a>
+      <a href="https://github.com/DenIngenieur/IJkingstoetsen" target="_blank" rel="noopener">GitHub</a>      
+      <a href="https://deningenieur.github.io/oefensessie-tracker/" target="_blank" rel="noopener">Oefensessie tracker</a>      
+      <a href="https://justtheengineer.eu" target="_blank" rel="noopener">Just The Engineer</a>
+    </nav>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
